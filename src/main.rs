@@ -1,21 +1,20 @@
 use raylib;
 
+mod interface;
 mod isometric;
 
-use isometric::*;
+use interface::Window;
 
 fn main() {
+    let mut window = Window::new("CocoPops", 1600, 900, true);
 
-    let (mut rl, thr) = raylib::init().resizable().title("CocoPops").build();
-
-    rl.set_target_fps(144);
+    window.set_fps(144);
 
     loop {
-
-        if rl.window_should_close() {
+        if window.should_close() {
             break;
         }
 
-        let _buffer = rl.begin_drawing(&thr);
+        window.render();
     }
 }
