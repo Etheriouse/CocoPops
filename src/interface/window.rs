@@ -1,6 +1,8 @@
+use std::sync::Arc;
+
 use raylib::{RaylibHandle, RaylibThread};
 
-use crate::interface::renderer::Renderer;
+use crate::{game::Game, interface::renderer::Renderer};
 
 pub struct Window {
     w_width: i32,
@@ -10,6 +12,8 @@ pub struct Window {
     rthread: RaylibThread,
 
     renderer: Renderer,
+
+    game: Option<Arc<Game>>,
 }
 
 impl Window {
@@ -25,7 +29,13 @@ impl Window {
             rhandle,
             rthread,
             renderer: Renderer::new(),
+            game: None,
         }
+    }
+
+    pub fn set_game(&mut self, game: Arc<Game>) {
+        self.game = Some(game);
+        self.renderer.set_game();
     }
 
     pub fn should_close(&self) -> bool {

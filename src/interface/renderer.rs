@@ -1,12 +1,20 @@
+use std::sync::Arc;
+
 use raylib::{RaylibHandle, RaylibThread, drawing::{RaylibDraw, RaylibDrawHandle}, ffi::Color};
 
-pub struct Renderer {
+use crate::game::Game;
 
+pub struct Renderer {
+    game: Option<Arc<Game>>
 }
 
 impl Renderer {
     pub fn new() -> Self {
-        Self {  }
+        Self { game: None }
+    }
+
+    pub fn set_game(&mut self, game: Arc<Game>) {
+        self.game = Some(game);
     }
 
     pub fn render<'a>(&self, (handle, thread): (&mut RaylibHandle, &RaylibThread)) {
