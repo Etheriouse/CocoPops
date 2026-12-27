@@ -1,11 +1,11 @@
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
-use raylib::{RaylibHandle, RaylibThread, drawing::{RaylibDraw, RaylibDrawHandle}, ffi::Color};
+use raylib::{RaylibHandle, RaylibThread, drawing::RaylibDraw, ffi::Color};
 
 use crate::game::Game;
 
 pub struct Renderer {
-    game: Option<Arc<Game>>
+    game: Option<Arc<Mutex<Game>>>,
 }
 
 impl Renderer {
@@ -13,7 +13,7 @@ impl Renderer {
         Self { game: None }
     }
 
-    pub fn set_game(&mut self, game: Arc<Game>) {
+    pub fn set_game(&mut self, game: Arc<Mutex<Game>>) {
         self.game = Some(game);
     }
 

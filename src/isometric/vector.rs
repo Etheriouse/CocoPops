@@ -16,6 +16,10 @@ impl Vector {
         }
     }
 
+    pub fn from_arr(arr: &[f32; 3]) -> Self {
+        Self { x: arr[0], y: arr[1], z: arr[2] }
+    }
+
     pub fn one(x: f32) -> Self {
         Self { x, y: 0.0, z: 0.0 }
     }

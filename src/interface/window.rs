@@ -1,4 +1,4 @@
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use raylib::{RaylibHandle, RaylibThread};
 
@@ -13,7 +13,7 @@ pub struct Window {
 
     renderer: Renderer,
 
-    game: Option<Arc<Game>>,
+    game: Option<Arc<Mutex<Game>>>,
 }
 
 impl Window {
@@ -33,9 +33,9 @@ impl Window {
         }
     }
 
-    pub fn set_game(&mut self, game: Arc<Game>) {
+    pub fn set_game(&mut self, game: Arc<Mutex<Game>>) {
+        self.renderer.set_game(game.clone());
         self.game = Some(game);
-        self.renderer.set_game();
     }
 
     pub fn should_close(&self) -> bool {
@@ -44,6 +44,19 @@ impl Window {
 
     pub fn set_fps(&mut self, fps: u32) {
         self.rhandle.set_target_fps(fps);
+    }
+
+    pub fn event(&mut self) {
+        if self.rhandle.is_window_resized() {
+            self.w_width = self.rhandle.get_render_width();
+            self.w_height = self.rhandle.get_render_height();
+        }
+
+
+        // to tick stystem
+        if let Some(game) = &mut self.game {
+            game.lock().unwrap().process(0.0); // delta idem
+        }
     }
 
     pub fn render(&mut self) {
